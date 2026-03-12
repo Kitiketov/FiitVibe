@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор BMI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f4ff, #e0f7fa);
+      color: #222;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      padding: 24px 24px 20px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card-header {
+      margin-bottom: 18px;
+    }
+
+    .title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #374151;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    label span.unit {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      background-color: #f9fafb;
+    }
+
+    input[type="number"]:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      background-color: #ffffff;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+    }
+
+    button:hover {
+      filter: brightness(1.02);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .result {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: #f3f4ff;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .result-label {
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .result-value {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .category {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .error {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: #b91c1c;
+    }
+
+    footer {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 18px 16px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="card-header">
+      <h1 class="title">Калькулятор индекса массы тела (BMI)</h1>
+      <p class="subtitle">
+        Введите ваш рост и вес, чтобы рассчитать индекс массы тела.
+      </p>
+    </header>
+
+    <form id="bmi-form">
+      <div class="field-group">
+        <label for="height">
+          Рост
+          <span class="unit">(в сантиметрах)</span>
+        </label>
+        <input
+          type="number"
+          id="height"
+          name="height"
+          min="50"
+          max="250"
+          step="1"
+          required
+          placeholder="Например, 170"
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="weight">
+          Вес
+          <span class="unit">(в килограммах)</span>
+        </label>
+        <input
+          type="number"
+          id="weight"
+          name="weight"
+          min="20"
+          max="300"
+          step="0.1"
+          required
+          placeholder="Например, 65"
+        />
+      </div>
+
+      <button type="submit">
+        Рассчитать BMI
+      </button>
+
+      <p id="error-message" class="error" aria-live="polite"></p>
+    </form>
+
+    <section id="result" class="result" aria-live="polite">
+      <div class="result-line">
+        <span class="result-label">Ваш BMI:</span>
+        <span class="result-value" id="bmi-value">–</span>
+      </div>
+      <p class="category" id="bmi-category">Введите данные, чтобы увидеть результат.</p>
+    </section>
+
+    <footer>
+      Расчёт по формуле: вес / (рост в м)<sup>2</sup>.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("bmi-form");
+      const heightInput = document.getElementById("height");
+      const weightInput = document.getElementById("weight");
+      const bmiValueEl = document.getElementById("bmi-value");
+      const bmiCategoryEl = document.getElementById("bmi-category");
+      const errorEl = document.getElementById("error-message");
+
+      function formatBMI(bmi) {
+        return bmi.toFixed(1);
+      }
+
+      function getCategory(bmi) {
+        if (!isFinite(bmi)) return "";
+        if (bmi < 18.5) return "Недостаточная масса тела";
+        if (bmi < 25) return "Норма";
+        if (bmi < 30) return "Избыточная масса тела (предожирение)";
+        if (bmi < 35) return "Ожирение I степени";
+        if (bmi < 40) return "Ожирение II степени";
+        return "Ожирение III степени";
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        errorEl.textContent = "";
+
+        const heightCm = Number(heightInput.value.replace(",", "."));
+        const weightKg = Number(weightInput.value.replace(",", "."));
+
+        if (!heightCm || !weightKg || heightCm <= 0 || weightKg <= 0) {
+          errorEl.textContent = "Пожалуйста, введите положительные значения роста и веса.";
+          bmiValueEl.textContent = "–";
+          bmiCategoryEl.textContent = "Введите корректные данные для расчёта.";
+          return;
+        }
+
+        const heightM = heightCm / 100;
+        const bmi = weightKg / (heightM * heightM);
+
+        if (!isFinite(bmi)) {
+          errorEl.textContent = "Не удалось выполнить расчёт. Проверьте введённые данные.";
+          bmiValueEl.textContent = "–";
+          bmiCategoryEl.textContent = "Введите корректные данные для расчёта.";
+          return;
+        }
+
+        const roundedBMI = formatBMI(bmi);
+        bmiValueEl.textContent = roundedBMI;
+        bmiCategoryEl.textContent = getCategory(bmi);
+      });
+    })();
+  </script>
+</body>
+</html>
